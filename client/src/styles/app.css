@@ -1,0 +1,940 @@
+/* 市民開発アプリ管理システム Web版 共通スタイル
+   配色は WinForms 版（UiTheme）と合わせている。 */
+
+:root {
+  --header-back: #1f3864;
+  --nav-back: #f2f4f8;
+  --nav-text: #303848;
+  --content-back: #fafbfd;
+  --card-back: #ffffff;
+  --card-border: #d6dce5;
+  --accent: #0067b8;
+  --accent-light: #e2effa;
+  --danger-back: #fdebeb;
+  --danger-text: #b02a2a;
+  --warn-back: #fff8e3;
+  --warn-text: #966400;
+  --ok-text: #38761d;
+  --sub-text: #697382;
+  --grid-line: #e2e7ee;
+  --grid-alt: #f7f9fc;
+  --today-line: #dc503c;
+  --weekend-back: #f6f7fa;
+  --holiday-back: #fdf4f4;
+  --shadow: 0 1px 3px rgba(31, 56, 100, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Yu Gothic UI', 'Meiryo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #222c3a;
+  background: var(--content-back);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- レイアウト */
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 56px 1fr 26px;
+  grid-template-columns: 208px 1fr;
+  grid-template-areas:
+    'header header'
+    'nav content'
+    'status status';
+  height: 100vh;
+}
+
+.app-header {
+  grid-area: header;
+  background: var(--header-back);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.app-header h1 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.app-header .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cddaee;
+  font-size: 12px;
+}
+
+.app-nav {
+  grid-area: nav;
+  background: var(--nav-back);
+  border-right: 1px solid var(--card-border);
+  padding-top: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-item {
+  display: block;
+  padding: 9px 16px 9px 18px;
+  border: none;
+  border-left: 4px solid transparent;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--nav-text);
+}
+
+.nav-item:hover {
+  background: var(--accent-light);
+}
+
+.nav-item.active {
+  background: var(--header-back);
+  border-left-color: var(--accent);
+  color: #fff;
+}
+
+.nav-item .nav-title {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nav-item .nav-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--sub-text);
+  margin-top: 2px;
+}
+
+.nav-item.active .nav-desc {
+  color: #becee6;
+}
+
+.nav-footer {
+  margin-top: auto;
+  padding: 12px 16px;
+  font-size: 11px;
+  color: var(--sub-text);
+  line-height: 1.5;
+}
+
+.app-content {
+  grid-area: content;
+  overflow: auto;
+  padding: 12px 16px 16px;
+}
+
+.app-status {
+  grid-area: status;
+  background: #eceff6;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 11px;
+  color: #28344a;
+}
+
+.app-status .error {
+  color: var(--danger-text);
+  font-weight: 700;
+}
+
+.view-title {
+  margin: 0 0 2px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--header-back);
+}
+
+.view-desc {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: var(--sub-text);
+}
+
+/* ---------------------------------------------------------------- 部品 */
+
+.card {
+  background: var(--card-back);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card > h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--header-back);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  background: #fff;
+  color: #28303c;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-light);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: #0057a0;
+  color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #0057a0;
+}
+
+.btn.danger {
+  color: var(--danger-text);
+  border-color: #e6bcbc;
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-back);
+}
+
+.btn.small {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field > label {
+  font-size: 11px;
+  color: var(--sub-text);
+}
+
+input[type='text'],
+input[type='password'],
+input[type='date'],
+input[type='number'],
+input[type='email'],
+select,
+textarea {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  background: #fff;
+}
+
+textarea {
+  height: auto;
+  padding: 6px 8px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-light);
+  border-color: var(--accent);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--grid-line);
+  margin-bottom: 10px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar .spacer {
+  margin-left: auto;
+}
+
+.count-label {
+  color: var(--sub-text);
+}
+
+/* ---------------------------------------------------------------- 表 */
+
+.grid-wrap {
+  overflow: auto;
+  border: 1px solid var(--grid-line);
+  border-radius: 3px;
+  background: #fff;
+}
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+/* 列数が多い一覧は横スクロールさせ、件名が潰れないようにする */
+table.grid.wide {
+  min-width: 1440px;
+}
+
+table.grid.wide.apps {
+  min-width: 1320px;
+}
+
+table.grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #eceff6;
+  color: #283446;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--card-border);
+  white-space: nowrap;
+}
+
+table.grid td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--grid-line);
+  vertical-align: middle;
+}
+
+table.grid tbody tr:nth-child(even) {
+  background: var(--grid-alt);
+}
+
+table.grid tbody tr.clickable {
+  cursor: pointer;
+}
+
+table.grid tbody tr.clickable:hover {
+  background: var(--accent-light);
+}
+
+table.grid tbody tr.selected {
+  background: var(--accent-light);
+}
+
+table.grid tbody tr.total-row {
+  background: #eceff6;
+  font-weight: 700;
+}
+
+table.grid td.num,
+table.grid th.num {
+  text-align: right;
+}
+
+table.grid td.center,
+table.grid th.center {
+  text-align: center;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--sub-text);
+}
+
+.danger-text {
+  color: var(--danger-text);
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.category-mark {
+  display: inline-block;
+  width: 5px;
+  height: 16px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.child-title {
+  padding-left: 16px;
+}
+
+/* ---------------------------------------------------------------- ダッシュボード */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.kpi-tile {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  padding: 10px 12px 10px 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.kpi-tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--accent);
+}
+
+.kpi-tile.alert {
+  background: var(--danger-back);
+  border-color: #e8bebe;
+}
+
+.kpi-tile .kpi-caption {
+  font-size: 11px;
+  color: var(--sub-text);
+}
+
+.kpi-tile .kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1c2638;
+}
+
+.kpi-tile.alert .kpi-value {
+  color: var(--danger-text);
+}
+
+.kpi-tile .kpi-unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub-text);
+  margin-left: 3px;
+}
+
+.kpi-tile .kpi-note {
+  font-size: 11px;
+  color: var(--sub-text);
+}
+
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.9fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.chat-feed .feed-item {
+  border: 1px solid var(--grid-line);
+  border-radius: 4px;
+  background: var(--grid-alt);
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.chat-feed .feed-item:hover {
+  background: var(--accent-light);
+}
+
+.chat-feed .feed-item.system {
+  background: #fcf8e8;
+}
+
+.chat-feed .feed-task {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.chat-feed .feed-body {
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+.chat-feed .feed-time {
+  font-size: 10px;
+  color: var(--sub-text);
+}
+
+/* ---------------------------------------------------------------- ガント */
+
+.gantt-wrap {
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  background: #fff;
+  overflow: auto;
+  max-height: calc(100vh - 290px);
+}
+
+.gantt-legend {
+  font-size: 11px;
+  color: var(--sub-text);
+  margin-top: 6px;
+}
+
+.gantt-summary {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------- ダイアログ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 28, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+}
+
+.modal {
+  background: var(--content-back);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(10, 20, 40, 0.3);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  width: 100%;
+}
+
+.modal.wide {
+  max-width: 1280px;
+}
+
+.modal.narrow {
+  max-width: 620px;
+}
+
+.modal-header {
+  background: var(--header-back);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.modal-header .close {
+  background: none;
+  border: none;
+  color: #cddaee;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 12px 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--card-border);
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+}
+
+.modal-footer .spacer {
+  margin-left: auto;
+}
+
+.form-grid {
+  display: grid;
+  /* minmax(0, 1fr) にしないと、選択肢の長いセレクトの幅に列が引きずられてカードからはみ出す */
+  grid-template-columns: 110px minmax(0, 1fr) 110px minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.form-grid > * {
+  min-width: 0;
+}
+
+/* フォーム直下の入力欄はセルいっぱいに広げる（幅指定が必要なものは div で包む） */
+.form-grid > input,
+.form-grid > select,
+.form-grid > textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* 幅が足りないときは1項目1行にする */
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .form-grid .full,
+  .form-grid .row-full {
+    grid-column: 2 / -1;
+  }
+}
+
+.form-grid label.form-label {
+  font-size: 12px;
+  color: #4a4e5c;
+}
+
+.form-grid .full {
+  grid-column: 2 / -1;
+}
+
+/* タスク詳細の左右2カラム。狭いときは縦に積む */
+.task-dialog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(400px, 0.95fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1150px) {
+  .task-dialog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form-grid .row-full {
+  grid-column: 1 / -1;
+}
+
+.message-line {
+  font-size: 12px;
+  min-height: 18px;
+}
+
+.message-line.ok {
+  color: var(--ok-text);
+}
+
+.message-line.warn {
+  color: var(--warn-text);
+}
+
+.message-line.error {
+  color: var(--danger-text);
+}
+
+/* ---------------------------------------------------------------- タブ */
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 8px;
+}
+
+.tab {
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: none;
+  padding: 6px 14px;
+  cursor: pointer;
+  border-radius: 3px 3px 0 0;
+  color: var(--sub-text);
+}
+
+.tab.active {
+  background: #fff;
+  border-color: var(--card-border);
+  color: var(--header-back);
+  font-weight: 700;
+  margin-bottom: -1px;
+}
+
+/* ---------------------------------------------------------------- チャット */
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--grid-alt);
+  border: 1px solid var(--grid-line);
+  border-radius: 3px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-bubble {
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: #fff;
+  padding: 6px 10px 8px;
+  max-width: 90%;
+}
+
+.chat-bubble.own {
+  background: #dfeefc;
+  align-self: flex-end;
+}
+
+.chat-bubble.system {
+  background: #fcf8e8;
+  font-style: italic;
+}
+
+.chat-bubble.unread {
+  border-color: var(--danger-text);
+}
+
+.chat-bubble .chat-head {
+  font-size: 11px;
+  color: var(--sub-text);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chat-bubble .chat-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+.chat-bubble .chat-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.chat-unread-divider {
+  text-align: center;
+  color: var(--danger-text);
+  font-size: 11px;
+  margin: 4px 0;
+}
+
+.chat-input {
+  margin-top: 8px;
+}
+
+.chat-input textarea {
+  width: 100%;
+  min-height: 70px;
+}
+
+.chat-input .chat-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* ---------------------------------------------------------------- ログイン */
+
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #1f3864 0%, #2f5596 60%, #4472c4 100%);
+}
+
+.login-card {
+  width: 420px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(10, 20, 40, 0.35);
+}
+
+.login-card .login-header {
+  background: var(--header-back);
+  color: #fff;
+  padding: 22px 26px;
+}
+
+.login-card .login-header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.login-card .login-header p {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #b9cae2;
+}
+
+.login-card .login-body {
+  padding: 22px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-hint {
+  font-size: 11px;
+  color: var(--sub-text);
+}
+
+/* ---------------------------------------------------------------- グラフ */
+
+.chart-grid-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chart-grid-2.bottom {
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+svg.chart text {
+  font-family: inherit;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #3c4656;
+  margin-bottom: 4px;
+}
+
+.legend .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend .legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.loading,
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--sub-text);
+}
+
+.error-banner {
+  background: var(--danger-back);
+  border: 1px solid #e8bebe;
+  color: var(--danger-text);
+  padding: 8px 12px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
