@@ -1,0 +1,347 @@
+{
+ "out": "C:/Users/HideoA/Desktop/Calude/citizen-dev-mgmt-web/docs/_docsrc/img",
+ "width": 1440,
+ "height": 900,
+ "steps": [
+  {
+   "goto": "http://localhost:5180/"
+  },
+  {
+   "waitFor": "#loginId option[value=yamada]"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "01_login"
+  },
+  {
+   "fill": "#loginId",
+   "value": "yamada"
+  },
+  {
+   "click": "button[type=submit]"
+  },
+  {
+   "waitFor": ".app-shell"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "02_dashboard"
+  },
+  {
+   "goto": "http://localhost:5180/tasks"
+  },
+  {
+   "waitFor": "tr.clickable"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "03_tasks"
+  },
+  {
+   "eval": "(()=>{const r=[...document.querySelectorAll('tr.clickable')].find(x=>x.innerText.includes('見積承認ワークフロー：アプリ開発'))||document.querySelector('tr.clickable'); r.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));})()"
+  },
+  {
+   "waitFor": ".modal"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "08_task_chat"
+  },
+  {
+   "eval": "(()=>{const b=document.querySelector('.chat-actions button'); if(b) b.click();})()"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "08d_chat_edit"
+  },
+  {
+   "eval": "(()=>{const b=[...document.querySelectorAll('.modal button')].find(x=>x.innerText.trim()==='キャンセル'); if(b) b.click();})()"
+  },
+  {
+   "eval": "[...document.querySelectorAll('.modal button.tab')].find(x=>x.innerText.trim()==='依存関係').click()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "08b_task_dependency"
+  },
+  {
+   "eval": "[...document.querySelectorAll('.modal button')].find(x=>x.innerText.trim()==='先行タスクを選ぶ').click()"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "08e_dependency_picker"
+  },
+  {
+   "eval": "[...document.querySelectorAll('.modal button.tab')].find(x=>x.innerText.trim()==='変更履歴').click()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "08c_task_history"
+  },
+  {
+   "eval": "document.querySelector('.modal .close').click()"
+  },
+  {
+   "wait": 1000
+  },
+  {
+   "eval": "[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='新規登録').click()"
+  },
+  {
+   "waitFor": ".modal"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "09_task_new"
+  },
+  {
+   "eval": "document.querySelector('.modal .close').click()"
+  },
+  {
+   "goto": "http://localhost:5180/gantt"
+  },
+  {
+   "waitFor": ".app-content svg"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "04_gantt_week"
+  },
+  {
+   "eval": "document.querySelectorAll('input[name=scale]')[0].click()"
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "04b_gantt_day"
+  },
+  {
+   "eval": "document.querySelectorAll('input[name=scale]')[2].click()"
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "04c_gantt_month"
+  },
+  {
+   "goto": "http://localhost:5180/monthly"
+  },
+  {
+   "waitFor": ".app-content table"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "05_monthly"
+  },
+  {
+   "goto": "http://localhost:5180/apps"
+  },
+  {
+   "waitFor": "tr.clickable"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "06_apps"
+  },
+  {
+   "eval": "document.querySelector('tr.clickable').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))"
+  },
+  {
+   "waitFor": ".modal"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "12_app_edit"
+  },
+  {
+   "eval": "document.querySelector('.modal .close').click()"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='新規登録').click()"
+  },
+  {
+   "waitFor": ".modal"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "12b_app_new"
+  },
+  {
+   "eval": "document.querySelector('.modal .close').click()"
+  },
+  {
+   "goto": "http://localhost:5180/masters"
+  },
+  {
+   "waitFor": "tr.clickable"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "07_masters_category"
+  },
+  {
+   "eval": "document.querySelector('tr.clickable').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))"
+  },
+  {
+   "waitFor": ".modal"
+  },
+  {
+   "wait": 1000
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "13_category_edit"
+  },
+  {
+   "eval": "document.querySelector('.modal .close').click()"
+  },
+  {
+   "wait": 600
+  },
+  {
+   "eval": "[...document.querySelectorAll('button.tab')].find(x=>x.innerText.trim()==='利用者').click()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "07b_masters_user"
+  },
+  {
+   "eval": "[...document.querySelectorAll('tr.clickable')].find(x=>x.innerText.includes('suzuki')).dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))"
+  },
+  {
+   "waitFor": ".modal"
+  },
+  {
+   "wait": 1000
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "14_user_edit"
+  },
+  {
+   "eval": "document.querySelector('.modal .close').click()"
+  },
+  {
+   "wait": 600
+  },
+  {
+   "eval": "[...document.querySelectorAll('button.tab')].find(x=>x.innerText.trim()==='状態').click()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "07c_masters_status"
+  },
+  {
+   "eval": "[...document.querySelectorAll('button.tab')].find(x=>x.innerText.trim()==='プラットフォーム').click()"
+  },
+  {
+   "wait": 1200
+  },
+  {
+   "eval": "new Promise(r=>{let n=0;const t=setInterval(()=>{n++;const busy=[...document.querySelectorAll('div,span')].some(e=>e.children.length===0&&/読み込み中|起動中/.test(e.textContent));if(!busy||n>200){clearInterval(t);setTimeout(r,1500);}},300);})"
+  },
+  {
+   "shot": "07d_masters_platform"
+  }
+ ]
+}
